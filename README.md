@@ -1,159 +1,253 @@
-# vivo Office Kit — English & PT-BR Translator
+<div align="center">
 
-<p align="center">
-  <a href="#english"><strong>English</strong></a> &nbsp;|&nbsp;
-  <a href="#português-brasil"><strong>Português (Brasil)</strong></a>
-</p>
+# 🚀 vivo Office Kit Translator
+
+**Português (Brasil) + English (US)** para o **vivo Office Kit** (`vivo办公套件`) — o aplicativo de desktop para celulares chineses **OriginOS CN**.
+
+Tradução cirúrgica, com backup automático e sem quebrar o pareamento nem o `IS_EXPORT=false`.
+
+[![Release](https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=flat-square&label=release&color=2ea44f)](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
+[![Downloads](https://img.shields.io/github/downloads/Benhur2a/vivo-office-kit-ptbr/total?style=flat-square&color=blue)](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases)
+[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?style=flat-square)](#)
+[![Languages](https://img.shields.io/badge/languages-PT--BR%20%7C%20EN--US-2ea44f?style=flat-square)](#)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+
+[⬇️ **Download da Release**](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest) &nbsp;·&nbsp; [🇧🇷 Português](#-português-brasil) &nbsp;·&nbsp; [🇺🇸 English](#-english-us) &nbsp;·&nbsp; [🛠️ Problemas](#-solução-de-problemas)
+
+</div>
 
 ---
 
-<a id="english"></a>
+## 🇧🇷 Português (Brasil)
 
-## English
+### ✨ Por que usar?
 
-Complete community **English (`en_US`)** and **Brazilian Portuguese (`pt_BR`)** translator for **vivo Office Kit** (**vivo办公套件 v7.0.6+**), the Windows desktop companion app for Chinese **OriginOS CN** devices (vivo X300 Pro, X200 Pro, X100 Ultra, iQOO, etc.).
+O **vivo Office Kit** oficial é excelente para quem usa celular chinês **OriginOS CN**, mas a interface só vem em chinês. Este projeto aplica uma tradução comunitária **PT-BR** e **EN-US** diretamente nos arquivos locais do aplicativo:
 
-It keeps **`IS_EXPORT=false`** to preserve **100% compatibility with Chinese OriginOS CN phones** — the patch is *surgical*, replacing only language/UI strings and built-in locale fallbacks without breaking pairing or altering core app behavior.
+- sem reinstalar o vivo Office Kit;
+- sem alterar o pareamento com o celular;
+- com backup automático antes de qualquer mudança;
+- com opção de restaurar o original a qualquer momento.
 
-> **Disclaimer:** This is an **independent** open-source project with no affiliation, sponsorship, or endorsement from **vivo Mobile Communication Co., Ltd.** No proprietary vivo files are redistributed — the tool patches your local installation and creates an automatic backup before touching any file. Licensed under [MIT](LICENSE).
+### ⚡ Instalar em 3 passos
 
-### What gets translated
+1. **Baixe o tradutor** na [Release mais recente](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest).
+2. **Feche o vivo Office Kit** e execute `vivo-office-kit-translator.exe` como **Administrador**.
+3. Escolha **Português (Brasil)** ou **English (US)**, clique em **Apply** e aguarde o app reabrir traduzido.
 
-- **Main Electron app** — unlocks built-in `en_US` and `pt_BR`, completes missing CN-only i18n keys (`213` for English / `486` for PT-BR), and injects a live DOM translator with **3,218 exact UI translations** + dynamic date/unit rules.
-- **Settings language selector** — unlocked directly inside Settings.
-- **Remote Control (`vivoControl`)** — switches default locale to `vus` (English) or `vpt_rBR` (PT-BR).
-- **Screen Mirroring, Desktop Mode & Camera** — patches `vivoScreen.exe`, `PCMode.exe`, and `vCamera_core.dll` to load their embedded official `en-US.qm` or `pt-PT.qm` resources.
-- **Phone Calls (`phoneCall`)** — translates `zh-CN.ini`.
-- **Calendar, Tasks & Date Picker** — hides Chinese lunar day subtitles, fixes weekday headers (`Sun..Sat` / `Dom..Sáb`), formats date pickers cleanly (`YYYY/MM/DD`), translates all Repeat/Reminder/Priority dropdowns, and displays timezones with Latin city names.
+> 💡 **Dica:** se o Windows exibir *“O Windows protegeu seu PC”*, clique em **Mais informações → Executar assim mesmo**. O executável é open-source e sem certificado pago.
 
-### Quick Start (Recommended — 1 Click)
+> ⚠️ **Importante:** quando o vivo Office Kit atualizar, a tradução será substituída. Basta abrir o tradutor e aplicar novamente — ele detecta a nova versão, arquiva o backup antigo e reaplica.
 
-1. Download **`vivo-office-kit-translator.exe`** from [Releases](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases).
-2. Double-click the `.exe` and accept the Administrator (UAC) prompt (required to write to `C:\Program Files (x86)\pcsuite`).
-3. Choose **English (US)** or **Português (Brasil)** in the app.
-4. Click **Apply Translation**.
-5. Done! vivo Office Kit will reopen automatically in your chosen language (and you can switch languages or restore the original anytime).
+> ↩️ **Desfazer:** abra o tradutor e clique em **Restaurar Original**. O backup fica em `%LOCALAPPDATA%\vivo-office-kit-ptbr\backups`.
 
-#### Windows SmartScreen notice
+### 🧩 O que é traduzido
 
-Because `vivo-office-kit-translator.exe` is an unsigned open-source executable, Windows SmartScreen may show *"Windows protected your PC"*. Click **More info → Run anyway**, verify the SHA-256 hash against `SHA256SUMS.txt` published in the Release, or inspect/run the Python source directly below.
+| Área | O que muda |
+|---|---|
+| **Interface principal (Electron)** | `pt_BR` / `en_US` nativo, chaves exclusivas da versão chinesa e **3.300+ strings de UI** em tempo real |
+| **Configurações** | Seletor de idiomas desbloqueado direto nas Configurações |
+| **Calendário, Tarefas e Date Picker** | Dias da semana, meses, fusos, menus de repetição, lembrete e prioridade; legendas lunares chinesas ocultas |
+| **Gravador** | Menus, transcrição, resumos por IA, renomear, exportar e busca |
+| **Notas (TinyMCE)** | Editor, barra de ferramentas e diálogos |
+| **Controle Remoto (`vivoControl`)** | Locale `vpt_rBR` / `vus` |
+| **Espelhamento, Modo Desktop e Câmera** | Recursos nativos `pt-PT.qm` / `en-US.qm` em `vivoScreen.exe`, `PCMode.exe` e `vCamera_core.dll` |
+| **Chamadas (`phoneCall`)** | `zh-CN.ini` traduzido |
+| **Janelas auxiliares** | Splash, PDF, compartilhamento e child windows |
 
-```powershell
-Get-FileHash -Algorithm SHA256 .\vivo-office-kit-translator.exe
-```
+### 🎯 Isso é para mim?
 
-### Run from source (Python)
+**Sim**, se você usa a versão **chinesa** do vivo Office Kit (OriginOS CN) e quer a interface em português ou inglês.
 
-Requires **Python 3.10+** on Windows (zero external dependencies; uses stdlib `tkinter`).
+**Não é necessário** se você usa a versão **global/internacional**, que já vem em inglês.
+
+### 🛠️ Solução de problemas
+
+| Problema | Solução |
+|---|---|
+| **“Instalação não encontrada”** | Confirme que o vivo Office Kit está em `C:\Program Files (x86)\pcsuite` e execute o tradutor como Administrador. |
+| **Continua em chinês** | Feche o app, execute o tradutor novamente e clique em **Apply**. Verifique se a versão é **7.0.6+**. |
+| **A tradução sumiu após atualizar** | Normal. Rode o tradutor e aplique de novo; o backup antigo é arquivado automaticamente. |
+| **“O Windows protegeu seu PC”** | Clique em **Mais informações → Executar assim mesmo** e confira o SHA-256 no `SHA256SUMS.txt` da Release. |
+| **Modo Desktop não abre** | A interface é traduzida, mas o recurso depende do suporte da ROM do celular (`is_support_pc_mode: true`). |
+| **Algum texto ficou em chinês** | Abra uma [issue](https://github.com/Benhur2a/vivo-office-kit-ptbr/issues) com um print e a versão do app. |
+
+### ❓ FAQ
+
+<details>
+<summary><strong>O patch quebra o pareamento com o celular?</strong></summary>
+Não. O projeto mantém <code>IS_EXPORT=false</code> e altera apenas textos, locales e fallbacks de idioma.
+</details>
+
+<details>
+<summary><strong>Posso alternar entre português e inglês?</strong></summary>
+Sim. Abra o tradutor, escolha o outro idioma e clique em <strong>Apply</strong>.
+</details>
+
+<details>
+<summary><strong>Onde ficam os backups?</strong></summary>
+Em <code>%LOCALAPPDATA%\vivo-office-kit-ptbr\backups</code>. Backups de versões anteriores ficam em subpastas <code>prev_&lt;timestamp&gt;</code>.
+</details>
+
+<details>
+<summary><strong>Funciona na versão global do vivo Office Kit?</strong></summary>
+Não é o foco. A versão global já vem em inglês; este projeto é para a versão chinesa.
+</details>
+
+### 🧑‍💻 Rodar pelo código-fonte
+
+Requisitos: **Python 3.10+** no Windows, sem dependências externas (usa `tkinter` da stdlib).
 
 ```bat
 git clone https://github.com/Benhur2a/vivo-office-kit-ptbr.git
 cd vivo-office-kit-ptbr
 
-REM Bilingual GUI (auto-elevates UAC when needed):
+REM Interface gráfica:
 python gui_patcher.py
-```
 
-CLI usage (run terminal as Administrator):
-
-```bat
-REM Test without modifying installed files (dry-run):
+REM Teste sem modificar nada:
+python patch_vivo_office_kit.py --dry-run --lang pt_BR
 python patch_vivo_office_kit.py --dry-run --lang en_US
-python patch_vivo_office_kit.py --dry-run --lang pt_BR
 
-REM Apply English (US) and relaunch vivo Office Kit:
+REM Aplicar e reabrir:
+python patch_vivo_office_kit.py --apply --relaunch --lang pt_BR
 python patch_vivo_office_kit.py --apply --relaunch --lang en_US
 
-REM Apply Português (Brasil) and relaunch:
-python patch_vivo_office_kit.py --apply --relaunch --lang pt_BR
-
-REM Restore original files from automatic backup:
+REM Restaurar original:
 python patch_vivo_office_kit.py --restore
 ```
 
-### Restore original & FAQ
-
-- **How to restore:** Open `vivo-office-kit-translator.exe` (or `python gui_patcher.py`) and click **Restore Original** — automatic backups are stored in `%LOCALAPPDATA%\vivo-office-kit-ptbr\backups`.
-- **What happens when vivo Office Kit updates?** Just run the translator again and click **Apply**. The patcher is idempotent: when a new app version is detected, it archives the previous backup, backs up the new original files, and re-applies the translation.
-- **Does Desktop Mode (`PCMode`) work on every phone?** This patch translates Desktop Mode's UI, but enabling Desktop Mode itself depends on your phone's OriginOS ROM reporting support (`is_support_pc_mode: true`).
-
----
-
-<a id="português-brasil"></a>
-
-## Português (Brasil)
-
-Tradução comunitária **completa em Português do Brasil (`pt_BR`) e Inglês (`en_US`)** para o **vivo Office Kit** (**vivo办公套件 v7.0.6+**), o aplicativo oficial de computador para celulares chineses **OriginOS CN** (vivo X300 Pro, X200 Pro, X100 Ultra, iQOO, etc.).
-
-Mantém **`IS_EXPORT=false`** para preservar **100% de compatibilidade com celulares chineses OriginOS CN** — o patch é *cirúrgico*, alterando apenas traduções e fallbacks de idioma sem quebrar o pareamento nem o funcionamento original do app.
-
-> **Aviso legal:** projeto **independente**, sem vínculo, patrocínio ou aprovação da **vivo Mobile Communication Co., Ltd.** Nenhum arquivo proprietário da vivo é redistribuído — o patcher atua apenas localmente e cria backup automático antes de qualquer alteração. Licença [MIT](LICENSE).
-
-### O que é traduzido
-
-- **Interface principal (Electron)** — ativa `pt_BR` ou `en_US` nativo, completa as chaves exclusivas da versão chinesa (`486` em PT-BR / `213` em inglês) e injeta tradutor dinâmico de DOM com **3.218 traduções de interface** + regras de datas e contadores.
-- **Seletor de idiomas nas Configurações** — desbloqueado diretamente na tela de Configurações.
-- **Controle Remoto (`vivoControl`)** — traduzido para `vpt_rBR` (PT-BR) ou `vus` (EN-US).
-- **Espelhamento de Tela, Modo Desktop e Câmera** — aplica os recursos nativos embutidos `pt-PT.qm` ou `en-US.qm` em `vivoScreen.exe`, `PCMode.exe` e `vCamera_core.dll`.
-- **Chamadas (`phoneCall`)** — traduzido via `zh-CN.ini`.
-- **Calendário, Tarefas e Seletor de datas** — remove legendas lunares chinesas, corrige dias da semana (`Dom..Sáb` / `Sun..Sat`), corrige o layout do seletor (`AAAA/MM/DD`), traduz os menus de Repetição/Lembrete/Prioridade e mostra fusos horários em alfabeto latino.
-
-### Como usar (Recomendado — 1 clique)
-
-1. Baixe **`vivo-office-kit-translator.exe`** na aba de [Releases](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases).
-2. Dê duplo clique e aceite a permissão de Administrador (UAC).
-3. Escolha **Português (Brasil)** ou **English (US)** na tela.
-4. Clique em **Aplicar Tradução**.
-5. Pronto! O vivo Office Kit reabre automaticamente traduzido (e você pode alternar entre PT-BR/Inglês ou restaurar o original quando quiser).
-
-#### Aviso do Windows SmartScreen
-
-Como é um executável open-source sem certificado pago, o Windows pode exibir *"O Windows protegeu seu computador"*. Clique em **Mais informações → Executar assim mesmo**, confira o hash no `SHA256SUMS.txt` da Release ou rode diretamente pelo código-fonte Python.
-
-### Como rodar pelo código-fonte (Python)
-
-Pré-requisito: **Python 3.10+** no Windows (**zero dependências externas**).
-
-```bat
-git clone https://github.com/Benhur2a/vivo-office-kit-ptbr.git
-cd vivo-office-kit-ptbr
-
-REM Interface gráfica bilíngue (pede UAC automaticamente):
-python gui_patcher.py
-```
-
-Via terminal (como Administrador):
-
-```bat
-REM Simula sem modificar nada:
-python patch_vivo_office_kit.py --dry-run --lang pt_BR
-
-REM Aplica em Português (Brasil) e reabre o app:
-python patch_vivo_office_kit.py --apply --relaunch --lang pt_BR
-
-REM Aplica em English (US) e reabre o app:
-python patch_vivo_office_kit.py --apply --relaunch --lang en_US
-
-REM Restaura os arquivos originais do backup:
-python patch_vivo_office_kit.py --restore
-```
-
-### Restauração e FAQ
-
-- **Como restaurar o original:** abra `vivo-office-kit-translator.exe` (ou `python gui_patcher.py`) e clique em **Restaurar Original**. O backup automático fica em `%LOCALAPPDATA%\vivo-office-kit-ptbr\backups`.
-- **E se o vivo Office Kit atualizar?** Basta abrir o tradutor novamente e clicar em **Aplicar**. O patcher detecta a nova versão, arquiva o backup anterior e reaplica a tradução com segurança.
-- **Modo Desktop (`PCMode`) funciona em qualquer aparelho?** A interface fica traduzida, mas o recurso depende de suporte liberado na ROM OriginOS do celular (`is_support_pc_mode: true`).
-
----
-
-## Build `.exe` locally / Compilar localmente
+### 📦 Compilar o `.exe`
 
 ```bat
 build_exe.bat
 ```
 
-Automated Windows builds and Releases are configured in [`.github/workflows/build-release.yml`](.github/workflows/build-release.yml).
+O workflow do GitHub Actions também gera o executável e publica a Release automaticamente ao enviar uma tag `v*`.
 
-## License / Licença
+### ⚖️ Aviso legal
 
-[MIT](LICENSE) © 2026 vivo Office Kit Translator Contributors.
+Projeto **independente**, sem vínculo, patrocínio ou aprovação da **vivo Mobile Communication Co., Ltd.** Nenhum arquivo proprietário da vivo é redistribuído. O tradutor atua localmente, cria backup automático e é distribuído sob a licença [MIT](LICENSE).
+
+---
+
+## 🇺🇸 English (US)
+
+### ✨ Why use it?
+
+The official **vivo Office Kit** only ships with a Chinese interface for **OriginOS CN** phones. This community project applies a **PT-BR** and **EN-US** translation directly to your local installation:
+
+- no need to reinstall vivo Office Kit;
+- no changes to phone pairing;
+- automatic backup before touching any file;
+- restore the original at any time.
+
+### ⚡ Install in 3 steps
+
+1. **Download the translator** from the [latest Release](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest).
+2. **Close vivo Office Kit** and run `vivo-office-kit-translator.exe` as **Administrator**.
+3. Choose **English (US)** or **Português (Brasil)**, click **Apply**, and wait for the app to reopen translated.
+
+> 💡 **Tip:** if Windows shows *“Windows protected your PC”*, click **More info → Run anyway**. The executable is open-source and unsigned.
+
+> ⚠️ **Important:** after a vivo Office Kit update, the translation is replaced. Just run the translator and apply again — it detects the new version, archives the old backup, and reapplies.
+
+> ↩️ **Undo:** open the translator and click **Restore Original**. Backups live in `%LOCALAPPDATA%\vivo-office-kit-ptbr\backups`.
+
+### 🧩 What gets translated
+
+| Area | What changes |
+|---|---|
+| **Main Electron UI** | Native `en_US` / `pt_BR`, missing CN-only keys, and **3,300+ live UI strings** |
+| **Settings** | Language selector unlocked inside Settings |
+| **Calendar, Tasks & Date Picker** | Weekdays, months, timezones, repeat/reminder/priority menus; Chinese lunar subtitles hidden |
+| **Recorder** | Menus, transcription, AI summaries, rename, export, and search |
+| **Notes (TinyMCE)** | Editor, toolbar, and dialogs |
+| **Remote Control (`vivoControl`)** | `vus` / `vpt_rBR` locale |
+| **Mirroring, Desktop Mode & Camera** | Official `en-US.qm` / `pt-PT.qm` resources in `vivoScreen.exe`, `PCMode.exe`, and `vCamera_core.dll` |
+| **Phone Calls (`phoneCall`)** | Translated `zh-CN.ini` |
+| **Auxiliary windows** | Splash, PDF, sharing, and child windows |
+
+### 🎯 Is this for me?
+
+**Yes**, if you use the **Chinese** version of vivo Office Kit (OriginOS CN) and want an English or Portuguese interface.
+
+**No** if you use the **global/international** version, which already ships in English.
+
+### 🛠️ Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| **“Installation not found”** | Make sure vivo Office Kit is installed at `C:\Program Files (x86)\pcsuite` and run the translator as Administrator. |
+| **Still in Chinese** | Close the app, run the translator again, and click **Apply**. Check that the app version is **7.0.6+**. |
+| **Translation disappeared after an update** | Expected. Run the translator and apply again; the previous backup is archived automatically. |
+| **“Windows protected your PC”** | Click **More info → Run anyway** and verify the SHA-256 in the Release `SHA256SUMS.txt`. |
+| **Desktop Mode won’t open** | The UI is translated, but the feature depends on your phone ROM (`is_support_pc_mode: true`). |
+| **Some text is still Chinese** | Open an [issue](https://github.com/Benhur2a/vivo-office-kit-ptbr/issues) with a screenshot and the app version. |
+
+### ❓ FAQ
+
+<details>
+<summary><strong>Does it break phone pairing?</strong></summary>
+No. The project keeps <code>IS_EXPORT=false</code> and only changes text, locales, and language fallbacks.
+</details>
+
+<details>
+<summary><strong>Can I switch between Portuguese and English?</strong></summary>
+Yes. Open the translator, choose the other language, and click <strong>Apply</strong>.
+</details>
+
+<details>
+<summary><strong>Where are the backups?</strong></summary>
+In <code>%LOCALAPPDATA%\vivo-office-kit-ptbr\backups</code>. Previous version backups are stored in <code>prev_&lt;timestamp&gt;</code> subfolders.
+</details>
+
+<details>
+<summary><strong>Does it work on the global version?</strong></summary>
+Not the focus. The global version already ships in English; this project targets the Chinese version.
+</details>
+
+### 🧑‍💻 Run from source
+
+Requires **Python 3.10+** on Windows, with no external dependencies (uses stdlib `tkinter`).
+
+```bat
+git clone https://github.com/Benhur2a/vivo-office-kit-ptbr.git
+cd vivo-office-kit-ptbr
+
+REM GUI:
+python gui_patcher.py
+
+REM Dry-run:
+python patch_vivo_office_kit.py --dry-run --lang en_US
+python patch_vivo_office_kit.py --dry-run --lang pt_BR
+
+REM Apply and relaunch:
+python patch_vivo_office_kit.py --apply --relaunch --lang en_US
+python patch_vivo_office_kit.py --apply --relaunch --lang pt_BR
+
+REM Restore original:
+python patch_vivo_office_kit.py --restore
+```
+
+### 📦 Build the `.exe`
+
+```bat
+build_exe.bat
+```
+
+The GitHub Actions workflow also builds the executable and publishes a Release automatically when a `v*` tag is pushed.
+
+### ⚖️ Disclaimer
+
+Independent open-source project, not affiliated with, sponsored by, or endorsed by **vivo Mobile Communication Co., Ltd.** No proprietary vivo files are redistributed. The tool patches your local installation, creates an automatic backup, and is licensed under [MIT](LICENSE).
+
+---
+
+<div align="center">
+
+**[⬇️ Download the latest Release](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)**
+
+Feito com ❤️ pela comunidade · Made with ❤️ by the community
+
+</div>
