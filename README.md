@@ -6,7 +6,7 @@
 
 Tradução cirúrgica, com backup automático e sem quebrar o pareamento nem o `IS_EXPORT=false`.
 
-[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=for-the-badge&label=DOWNLOAD&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" width="400">](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
+[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-translator?style=for-the-badge&label=DOWNLOAD&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" width="400">](https://github.com/Benhur2a/vivo-office-kit-translator/releases/latest)
 
 </div>
 
@@ -52,7 +52,7 @@ O **vivo Office Kit** oficial é excelente para quem usa celular chinês **Origi
 
 ### ⚡ Instalar em 3 passos
 
-1. **Baixe o tradutor** na [Release mais recente](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest).
+1. **Baixe o tradutor** na [Release mais recente](https://github.com/Benhur2a/vivo-office-kit-translator/releases/latest).
 2. **Feche o vivo Office Kit** e execute `vivo-office-kit-translator.exe` como **Administrador**.
 3. Escolha **Português (Brasil)** ou **English (US)**, clique em **Apply** e aguarde o app reabrir traduzido.
 
@@ -91,7 +91,7 @@ O **vivo Office Kit** oficial é excelente para quem usa celular chinês **Origi
 | **A tradução sumiu após atualizar** | Normal. Rode o tradutor e aplique de novo; o backup antigo é arquivado automaticamente. |
 | **“O Windows protegeu seu PC”** | Clique em **Mais informações → Executar assim mesmo** e confira o SHA-256 no `SHA256SUMS.txt` da Release. |
 | **Modo Desktop não abre** | A interface é traduzida, mas o recurso depende do suporte da ROM do celular (`is_support_pc_mode: true`). |
-| **Algum texto ficou em chinês** | Abra uma [issue](https://github.com/Benhur2a/vivo-office-kit-ptbr/issues) com um print e a versão do app. |
+| **Algum texto ficou em chinês** | Abra uma [issue](https://github.com/Benhur2a/vivo-office-kit-translator/issues) com um print e a versão do app. |
 
 ### ❓ FAQ
 
@@ -120,8 +120,8 @@ Não é o foco. A versão global já vem em inglês; este projeto é para a vers
 Requisitos: **Python 3.10+** no Windows, sem dependências externas (usa `tkinter` da stdlib).
 
 ```bat
-git clone https://github.com/Benhur2a/vivo-office-kit-ptbr.git
-cd vivo-office-kit-ptbr
+git clone https://github.com/Benhur2a/vivo-office-kit-translator.git
+cd vivo-office-kit-translator
 
 REM Interface gráfica:
 python gui_patcher.py
@@ -165,7 +165,7 @@ The official **vivo Office Kit** only ships with a Chinese interface for **Origi
 
 ### ⚡ Install in 3 steps
 
-1. **Download the translator** from the [latest Release](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest).
+1. **Download the translator** from the [latest Release](https://github.com/Benhur2a/vivo-office-kit-translator/releases/latest).
 2. **Close vivo Office Kit** and run `vivo-office-kit-translator.exe` as **Administrator**.
 3. Choose **English (US)** or **Português (Brasil)**, click **Apply**, and wait for the app to reopen translated.
 
@@ -204,7 +204,7 @@ The official **vivo Office Kit** only ships with a Chinese interface for **Origi
 | **Translation disappeared after an update** | Expected. Run the translator and apply again; the previous backup is archived automatically. |
 | **“Windows protected your PC”** | Click **More info → Run anyway** and verify the SHA-256 in the Release `SHA256SUMS.txt`. |
 | **Desktop Mode won’t open** | The UI is translated, but the feature depends on your phone ROM (`is_support_pc_mode: true`). |
-| **Some text is still Chinese** | Open an [issue](https://github.com/Benhur2a/vivo-office-kit-ptbr/issues) with a screenshot and the app version. |
+| **Some text is still Chinese** | Open an [issue](https://github.com/Benhur2a/vivo-office-kit-translator/issues) with a screenshot and the app version. |
 
 ### ❓ FAQ
 
@@ -233,8 +233,8 @@ Not the focus. The global version already ships in English; this project targets
 Requires **Python 3.10+** on Windows, with no external dependencies (uses stdlib `tkinter`).
 
 ```bat
-git clone https://github.com/Benhur2a/vivo-office-kit-ptbr.git
-cd vivo-office-kit-ptbr
+git clone https://github.com/Benhur2a/vivo-office-kit-translator.git
+cd vivo-office-kit-translator
 
 REM GUI:
 python gui_patcher.py
@@ -267,7 +267,7 @@ Independent open-source project, not affiliated with, sponsored by, or endorsed 
 
 <div align="center">
 
-**[⬇️ Download the latest Release](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)**
+**[⬇️ Download the latest Release](https://github.com/Benhur2a/vivo-office-kit-translator/releases/latest)**
 
 Feito com ❤️ pela comunidade · Made with ❤️ by the community
 
