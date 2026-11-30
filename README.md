@@ -1,5 +1,15 @@
 <div align="center">
 
+## 🌍 QUER TRADUÇÃO PRA SUA LÍNGUA?
+
+**ME AVISA NO MEU EMAIL:** [**matheusbenhur212@gmail.com**](mailto:matheusbenhur212@gmail.com)
+
+</div>
+
+---
+
+<div align="center">
+
 # 🚀 vivo Office Kit Translator
 
 **Português (Brasil) + English (US)** para o **vivo Office Kit** (`vivo办公套件`) — o aplicativo de desktop para celulares chineses **OriginOS CN**.
