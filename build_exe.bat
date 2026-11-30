@@ -27,17 +27,20 @@ if errorlevel 1 (
 echo.
 
 REM --- 2. Compila o executavel standalone --------------------------------
-echo [2/3] Compilando dist\vivo-office-kit-ptbr.exe...
+echo [2/3] Compilando dist\vivo-office-kit-translator.exe...
 python -m PyInstaller ^
     --noconfirm ^
     --clean ^
     --onefile ^
     --noconsole ^
     --uac-admin ^
-    --name vivo-office-kit-ptbr ^
+    --name vivo-office-kit-translator ^
     --add-data "translations_extra_ptbr.json;." ^
     --add-data "ui_dom_dict_ptbr.json;." ^
     --add-data "ptbr_dom_translator_template.js;." ^
+    --add-data "translations_extra_en.json;." ^
+    --add-data "ui_dom_dict_en.json;." ^
+    --add-data "en_dom_translator_template.js;." ^
     gui_patcher.py
 
 if errorlevel 1 (
@@ -48,6 +51,6 @@ echo.
 
 REM --- 3. Concluido ------------------------------------------------------
 echo [3/3] Build concluido!
-echo Executavel gerado em: %~dp0dist\vivo-office-kit-ptbr.exe
+echo Executavel gerado em: %~dp0dist\vivo-office-kit-translator.exe
 echo.
 endlocal

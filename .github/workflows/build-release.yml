@@ -30,7 +30,7 @@ jobs:
       - name: Install pyinstaller
         run: python -m pip install --upgrade pyinstaller
 
-      - name: Build vivo-office-kit-ptbr.exe
+      - name: Build vivo-office-kit-translator.exe
         shell: pwsh
         run: |
           python -m PyInstaller `
@@ -39,25 +39,28 @@ jobs:
             --onefile `
             --noconsole `
             --uac-admin `
-            --name vivo-office-kit-ptbr `
+            --name vivo-office-kit-translator `
             --add-data "translations_extra_ptbr.json;." `
             --add-data "ui_dom_dict_ptbr.json;." `
             --add-data "ptbr_dom_translator_template.js;." `
+            --add-data "translations_extra_en.json;." `
+            --add-data "ui_dom_dict_en.json;." `
+            --add-data "en_dom_translator_template.js;." `
             gui_patcher.py
 
       - name: Generate SHA256SUMS.txt
         shell: pwsh
         run: |
-          $hash = (Get-FileHash -Algorithm SHA256 "dist\vivo-office-kit-ptbr.exe").Hash.ToLower()
-          "$hash  vivo-office-kit-ptbr.exe" | Set-Content -Encoding ascii "dist\SHA256SUMS.txt"
+          $hash = (Get-FileHash -Algorithm SHA256 "dist\vivo-office-kit-translator.exe").Hash.ToLower()
+          "$hash  vivo-office-kit-translator.exe" | Set-Content -Encoding ascii "dist\SHA256SUMS.txt"
           Get-Content "dist\SHA256SUMS.txt"
 
       - name: Upload artifact
         uses: actions/upload-artifact@v4
         with:
-          name: vivo-office-kit-ptbr-windows
+          name: vivo-office-kit-translator-windows
           path: |
-            dist/vivo-office-kit-ptbr.exe
+            dist/vivo-office-kit-translator.exe
             dist/SHA256SUMS.txt
 
       - name: Publish GitHub Release
@@ -65,6 +68,6 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           files: |
-            dist/vivo-office-kit-ptbr.exe
+            dist/vivo-office-kit-translator.exe
             dist/SHA256SUMS.txt
           fail_on_unmatched_files: true

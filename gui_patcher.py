@@ -1,17 +1,32 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-vivo Office Kit — Tradução PT-BR
-================================
+vivo Office Kit — Tradução Multilíngue (PT-BR + EN-US) / Multilingual (PT-BR + EN-US)
+=====================================================================================
 
-Interface gráfica moderna (tema escuro) para aplicar/restaurar a tradução
-comunitária PT-BR do vivo Office Kit (vivo办公套件).
+Interface gráfica moderna (tema escuro) BILÍNGUE para aplicar/restaurar a
+tradução comunitária **Português do Brasil (PT-BR)** ou **English (US)** do
+vivo Office Kit (vivo办公套件).
+
+Bilingual (pt_BR / en_US) dark-themed GUI to apply/restore the community
+translation of vivo Office Kit.
+
+* Seletor de idioma integrado: TODA a interface traduz ao vivo.
+  Integrated language selector: the whole UI translates live.
+* Idioma inicial auto-detectado do sistema Windows
+  (``locale.getlocale()`` / ``ctypes.GetUserDefaultUILanguage``);
+  português -> ``pt_BR``, qualquer outro -> ``en_US``.
+  Initial language auto-detected from Windows; Portuguese -> ``pt_BR``,
+  anything else -> ``en_US``.
 
 Feito SOMENTE com a biblioteca padrão do Python (tkinter + ttk).
 ZERO dependências externas. Compatível com PyInstaller (--onefile --noconsole).
+Pure Python standard library. Zero external dependencies.
 
 A lógica de patch fica em ``patch_vivo_office_kit.py``; este módulo apenas
 orquestra a UI, threading, progresso, log em tempo real e elevação UAC.
+The patch logic lives in ``patch_vivo_office_kit.py``; this module only
+orchestrates UI, threading, progress, live log and UAC elevation.
 """
 
 from __future__ import annotations
@@ -28,7 +43,9 @@ from tkinter import filedialog, messagebox, ttk
 
 from patch_vivo_office_kit import (
     BACKUP_DIR,
+    LANG_CONFIGS,
     PATCHER_VERSION,
+    SUPPORTED_LANGS,
     TESTED_APP_VERSION,
     detect_install_info,
     get_patch_status,
@@ -42,10 +59,14 @@ from patch_vivo_office_kit import (
 # ---------------------------------------------------------------------------
 
 WINDOW_TITLE = "vivo Office Kit — Tradução PT-BR"
-WINDOW_WIDTH = 700
-WINDOW_HEIGHT = 580
+WINDOW_WIDTH = 720
+WINDOW_HEIGHT = 640
 MIN_WIDTH = 640
 MIN_HEIGHT = 520
+
+DEFAULT_LANG = "pt_BR"          # idioma padrão do patcher (suportado)
+FALLBACK_LANG = "en_US"         # qualquer idioma do sistema que não seja PT -> EN
+UI_LANGS = ("pt_BR", "en_US")   # idiomas da UI do próprio app
 
 # Paleta escura inspirada no vivo Office Kit
 C_BG = "#16161a"        # fundo da janela
@@ -69,6 +90,254 @@ GHOST_HOVER = "#2a2a33"
 FONT_FAMILY = "Segoe UI"
 FONT_LOG = "Consolas"
 LOG_FONT_SIZE = 9
+
+# Tokens que indicam "versão desconhecida" vindos do patcher (PT/EN)
+UNKNOWN_VERSION_TOKENS = ("", "?", "desconhecida", "desconhecido", "unknown")
+
+# Nomes próprios dos idiomas (não traduzem — são nomes nativos)
+LANG_NAME_PT_BR = str((LANG_CONFIGS.get("pt_BR") or {}).get("name") or "Português (Brasil)")
+LANG_NAME_EN_US = str((LANG_CONFIGS.get("en_US") or {}).get("name") or "English (US)")
+# Garantia explícita dos rótulos exigidos
+if LANG_NAME_PT_BR != "Português (Brasil)":
+    LANG_NAME_PT_BR = "Português (Brasil)"
+if LANG_NAME_EN_US != "English (US)":
+    LANG_NAME_EN_US = "English (US)"
+
+LANG_CARD_TITLE = "Idioma / Language"
+
+# ---------------------------------------------------------------------------
+# Tabela de traduções da UI (pt_BR + en_US)
+# ---------------------------------------------------------------------------
+
+STRINGS: dict[str, dict[str, str]] = {
+    "pt_BR": {
+        "window_title": "vivo Office Kit — Tradução PT-BR",
+        "subtitle": "Patcher v{version} • vivo Office Kit v{app_version}+ • PT-BR / EN-US",
+        "badge_checking": "Verificando...",
+        "badge_not_installed": "Instalação não encontrada",
+        "badge_ready": "Pronto para traduzir",
+        "badge_translated": "Traduzido ({lang})",
+        "lang_card_title": LANG_CARD_TITLE,
+        "lang_pt_br": LANG_NAME_PT_BR,
+        "lang_en_us": LANG_NAME_EN_US,
+        "install_title": "Instalação",
+        "browse": "Procurar...",
+        "version_label": "Versão detectada: {version}  •  testado em v{tested}",
+        "version_unknown": "Desconhecida",
+        "version_warning": (
+            "⚠ Aviso: versão detectada (v{version}) é diferente da versão "
+            "testada (v{tested}). A tradução foi validada para v{tested}; "
+            "provavelmente funciona, mas não é garantida. Faça backup antes."
+        ),
+        "relaunch_checkbox": "Abrir o vivo Office Kit automaticamente após concluir",
+        "apply_btn": "Aplicar Tradução PT-BR",
+        "restore_btn": "Restaurar Original",
+        "open_backups_btn": "Abrir pasta de backups",
+        "stage_ready": "Pronto.",
+        "stage_starting": "Iniciando...",
+        "stage_done": "Concluído!",
+        "stage_error": "Ocorreu um erro.",
+        "log_initial": (
+            "vivo Office Kit — Tradução PT-BR (patcher v{version})\n"
+            "Pronto. Clique em '{apply}' para começar.\n"
+        ),
+        "log_applying": "=== Aplicando tradução {lang} ===",
+        "log_restoring": "=== Restaurando original ===",
+        "log_install_dir": "Pasta de instalação: {path}",
+        "log_relaunch": "Reabrir automaticamente após concluir: {value}",
+        "log_yes": "sim",
+        "log_no": "não",
+        "log_error_prefix": "[ERRO]",
+        "footer": (
+            "Projeto independente, sem vínculo com a vivo Mobile Communication "
+            "Co., Ltd. • Licença MIT"
+        ),
+        "dlg_error_title": "Erro",
+        "dlg_no_folder_title": "Pasta não selecionada",
+        "dlg_no_folder_msg": "Selecione a pasta de instalação do vivo Office Kit.",
+        "dlg_admin_title": "Permissão de Administrador",
+        "dlg_admin_msg": (
+            "Esta operação precisa de privilégios de Administrador para "
+            "gravar na pasta de instalação do vivo Office Kit.\n\n"
+            "Uma solicitação de elevação (UAC) foi enviada ao Windows; "
+            "clique em 'Sim' na janela do Windows.\n\n"
+            "Se a janela não apareceu ou você cancelou, clique novamente "
+            "e aceite a elevação — ou execute o app como Administrador."
+        ),
+        "dlg_browse_title": "Selecionar pasta de instalação do vivo Office Kit",
+        "dlg_apply_ok_title": "Tradução aplicada",
+        "dlg_apply_ok_msg": (
+            "Tradução aplicada com sucesso!\n\n"
+            "O vivo Office Kit será reaberto conforme a opção escolhida.\n"
+            "Um backup dos arquivos originais foi salvo."
+        ),
+        "dlg_restore_ok_title": "Original restaurado",
+        "dlg_restore_ok_msg": "Arquivos originais restaurados com sucesso!",
+        "dlg_generic_error_msg": (
+            "Ocorreu um erro:\n\n{error}\n\nConsulte a caixa de log para detalhes."
+        ),
+        "dlg_unknown_error": "Erro desconhecido.",
+        "dlg_backup_error_msg": "Não foi possível abrir a pasta de backups:\n{error}",
+    },
+    "en_US": {
+        "window_title": "vivo Office Kit — English (US) Translation",
+        "subtitle": "Patcher v{version} • vivo Office Kit v{app_version}+ • PT-BR / EN-US",
+        "badge_checking": "Checking...",
+        "badge_not_installed": "Installation not found",
+        "badge_ready": "Ready to translate",
+        "badge_translated": "Translated ({lang})",
+        "lang_card_title": LANG_CARD_TITLE,
+        "lang_pt_br": LANG_NAME_PT_BR,
+        "lang_en_us": LANG_NAME_EN_US,
+        "install_title": "Installation",
+        "browse": "Browse...",
+        "version_label": "Detected version: {version}  •  tested on v{tested}",
+        "version_unknown": "Unknown",
+        "version_warning": (
+            "⚠ Warning: detected version (v{version}) differs from the tested "
+            "version (v{tested}). The translation was validated for v{tested}; "
+            "it will probably work, but it is not guaranteed. Make a backup first."
+        ),
+        "relaunch_checkbox": "Open vivo Office Kit automatically after finishing",
+        "apply_btn": "Apply English (US) Translation",
+        "restore_btn": "Restore Original",
+        "open_backups_btn": "Open backup folder",
+        "stage_ready": "Ready.",
+        "stage_starting": "Starting...",
+        "stage_done": "Done!",
+        "stage_error": "An error occurred.",
+        "log_initial": (
+            "vivo Office Kit — English (US) Translation (patcher v{version})\n"
+            "Ready. Click '{apply}' to start.\n"
+        ),
+        "log_applying": "=== Applying {lang} translation ===",
+        "log_restoring": "=== Restoring original ===",
+        "log_install_dir": "Installation folder: {path}",
+        "log_relaunch": "Reopen automatically after finishing: {value}",
+        "log_yes": "yes",
+        "log_no": "no",
+        "log_error_prefix": "[ERROR]",
+        "footer": (
+            "Independent project, not affiliated with vivo Mobile "
+            "Communication Co., Ltd. • MIT License"
+        ),
+        "dlg_error_title": "Error",
+        "dlg_no_folder_title": "No folder selected",
+        "dlg_no_folder_msg": "Select the vivo Office Kit installation folder.",
+        "dlg_admin_title": "Administrator permission",
+        "dlg_admin_msg": (
+            "This operation requires Administrator privileges to write to "
+            "the vivo Office Kit installation folder.\n\n"
+            "An elevation request (UAC) has been sent to Windows; "
+            "click 'Yes' in the Windows dialog.\n\n"
+            "If no dialog appeared or you cancelled, click again "
+            "and accept the elevation — or run the app as Administrator."
+        ),
+        "dlg_browse_title": "Select vivo Office Kit installation folder",
+        "dlg_apply_ok_title": "Translation applied",
+        "dlg_apply_ok_msg": (
+            "Translation applied successfully!\n\n"
+            "vivo Office Kit will reopen according to your choice.\n"
+            "A backup of the original files was saved."
+        ),
+        "dlg_restore_ok_title": "Original restored",
+        "dlg_restore_ok_msg": "Original files restored successfully!",
+        "dlg_generic_error_msg": (
+            "An error occurred:\n\n{error}\n\nCheck the log box for details."
+        ),
+        "dlg_unknown_error": "Unknown error.",
+        "dlg_backup_error_msg": "Could not open the backup folder:\n{error}",
+    },
+}
+
+
+def _is_portuguese(code: str | None) -> bool:
+    """True se o código de idioma indica Português (pt, pt_BR, pt-PT, Portuguese*, ...)."""
+    if not code:
+        return False
+    norm = str(code).strip().lower().replace("-", "_").replace(".", "_").replace("@", "_")
+    return (
+        norm.startswith("pt")
+        or norm.startswith("portuguese")
+        or norm.startswith("português")
+        or norm.startswith("portugues")
+        or norm in ("ptbr", "pt_br")
+    )
+
+
+def detect_system_language() -> str:
+    """Auto-detecta o idioma inicial do sistema Windows.
+
+    Ordem: ``locale.getlocale()`` -> ``ctypes.GetUserDefaultUILanguage`` ->
+    variáveis de ambiente. Se for português -> ``pt_BR``; caso contrário
+    -> ``en_US``.
+    """
+    # 1) locale.getlocale()
+    try:
+        import locale
+
+        try:
+            loc = locale.getlocale()
+        except Exception:
+            loc = (None, None)
+        if loc and loc[0]:
+            return "pt_BR" if _is_portuguese(loc[0]) else FALLBACK_LANG
+    except Exception:
+        pass
+
+    # 2) Windows UI language id via ctypes
+    try:
+        import ctypes
+
+        windll = getattr(ctypes, "windll", None)
+        if windll is not None:
+            try:
+                langid = int(windll.kernel32.GetUserDefaultUILanguage())
+                primary = langid & 0x3FF  # PRIMARYLANGID
+                LANG_PORTUGUESE = 0x16
+                if primary == LANG_PORTUGUESE or langid in (0x416, 1046, 0x816, 2070):
+                    return "pt_BR"
+                return FALLBACK_LANG
+            except Exception:
+                pass
+    except Exception:
+        pass
+
+    # 3) Variáveis de ambiente
+    for var in ("LANGUAGE", "LC_ALL", "LC_MESSAGES", "LANG"):
+        value = os.environ.get(var)
+        if value:
+            first = value.split(":")[0].split(";")[0].split(",")[0]
+            return "pt_BR" if _is_portuguese(first) else FALLBACK_LANG
+
+    # 4) Padrão
+    return FALLBACK_LANG
+
+
+def lang_short(code: str | None) -> str:
+    """Sigla curta do idioma instalado (PT-BR / EN-US) usando LANG_CONFIGS."""
+    cfg = LANG_CONFIGS.get(code or "") or {}
+    short = str(cfg.get("short") or "")
+    if short:
+        return short
+    if code:
+        return str(code).replace("_", "-").upper()
+    return ""
+
+
+def tr(ui_lang: str, key: str, **fmt) -> str:
+    """Traduz `key` para `ui_lang`, com formatação opcional; fallback pt_BR."""
+    table = STRINGS.get(ui_lang) or STRINGS.get(DEFAULT_LANG) or {}
+    template = table.get(key)
+    if template is None:
+        template = (STRINGS.get(DEFAULT_LANG) or {}).get(key, key)
+    if fmt:
+        try:
+            return template.format(**fmt)
+        except (KeyError, IndexError, ValueError):
+            return template
+    return template
+
 
 # ---------------------------------------------------------------------------
 # DPI awareness (Windows)
@@ -197,12 +466,11 @@ class QueueWriter(io.TextIOBase):
 
 
 class VivoOfficeKitApp(tk.Tk):
-    """Janela principal da interface de tradução PT-BR."""
+    """Janela principal da interface bilíngue (pt_BR / en_US)."""
 
     def __init__(self) -> None:
         super().__init__()
 
-        self.title(WINDOW_TITLE)
         self.configure(bg=C_BG)
         self.minsize(MIN_WIDTH, MIN_HEIGHT)
 
@@ -211,17 +479,160 @@ class VivoOfficeKitApp(tk.Tk):
         self._running = False
         self._last_action = "apply"
         self.detected_version = ""
+        self._ready = False
+        self._applying_lang = False
 
         self.install_dir = tk.StringVar(master=self, value="")
         self.relaunch_after = tk.BooleanVar(master=self, value=True)
 
+        # Seletor de idioma: controla TANTO a UI quanto o idioma do patch.
+        # Requisito: run_patch(..., lang=self.selected_lang.get())
+        initial_lang = detect_system_language()
+        if initial_lang not in SUPPORTED_LANGS:
+            initial_lang = DEFAULT_LANG
+        self.selected_lang = tk.StringVar(master=self, value=initial_lang)
+        self.selected_lang.trace_add("write", self._on_selected_lang_changed)
+
         self._build_styles()
         self._build_layout()
         self._detect_installation()
+
+        self._ready = True
+        self.apply_language()  # aplica textos no idioma detectado
+
+        # Mensagem inicial do log no idioma atual
+        self._append_log(
+            self.t(
+                "log_initial",
+                version=PATCHER_VERSION,
+                apply=self.t("apply_btn"),
+            )
+        )
+
+        self.title(self.t("window_title"))
         self._center_window(WINDOW_WIDTH, WINDOW_HEIGHT)
 
         # Loop de drenagem da queue (thread-safety no Tkinter)
         self.after(40, self._drain_queue)
+
+    # ------------------------------------------------------------------
+    # i18n
+    # ------------------------------------------------------------------
+
+    def current_lang(self) -> str:
+        try:
+            lang = self.selected_lang.get()
+        except Exception:
+            lang = DEFAULT_LANG
+        if lang not in STRINGS:
+            lang = DEFAULT_LANG
+        return lang
+
+    def t(self, key: str, **fmt) -> str:
+        """Traduz `key` para o idioma selecionado."""
+        return tr(self.current_lang(), key, **fmt)
+
+    def _on_selected_lang_changed(self, *_args) -> None:
+        """Callback do trace do tk.StringVar `selected_lang`."""
+        if not self._ready or self._applying_lang:
+            return
+        self.apply_language()
+
+    def set_language(self, code: str) -> None:
+        """Seleciona idioma (pt_BR / en_US); a UI traduz ao vivo."""
+        code = str(code)
+        if code not in SUPPORTED_LANGS:
+            return
+        if self.selected_lang.get() != code:
+            self.selected_lang.set(code)  # dispara _on_selected_lang_changed
+        else:
+            self.apply_language()
+
+    def apply_language(self, *_args) -> None:
+        """(Re)aplica TODOS os textos da interface no idioma selecionado."""
+        if self._applying_lang:
+            return
+        self._applying_lang = True
+        try:
+            s_title = self.t("window_title")
+
+            # Título da janela + header
+            try:
+                self.title(s_title)
+            except Exception:
+                pass
+            if hasattr(self, "title_label"):
+                self.title_label.configure(text=s_title)
+            if hasattr(self, "subtitle_label"):
+                self.subtitle_label.configure(
+                    text=self.t(
+                        "subtitle",
+                        version=PATCHER_VERSION,
+                        app_version=TESTED_APP_VERSION,
+                    )
+                )
+
+            # Card de idioma
+            if hasattr(self, "lang_card_title"):
+                self.lang_card_title.configure(text=self.t("lang_card_title"))
+            self._refresh_lang_buttons()
+
+            # Card de instalação
+            if hasattr(self, "install_title"):
+                self.install_title.configure(text=self.t("install_title"))
+            if hasattr(self, "browse_btn"):
+                self.browse_btn.configure(text=self.t("browse"))
+
+            # Checkbox
+            if hasattr(self, "relaunch_check"):
+                self.relaunch_check.configure(text=self.t("relaunch_checkbox"))
+
+            # Botões
+            if hasattr(self, "apply_btn"):
+                self.apply_btn.configure(text=self.t("apply_btn"))
+            if hasattr(self, "restore_btn"):
+                self.restore_btn.configure(text=self.t("restore_btn"))
+            if hasattr(self, "backup_btn"):
+                self.backup_btn.configure(text=self.t("open_backups_btn"))
+
+            # Rodapé
+            if hasattr(self, "footer_label"):
+                self.footer_label.configure(text=self.t("footer"))
+
+            # Stage inicial / idle
+            if not self._running and hasattr(self, "stage_var"):
+                current = self.stage_var.get()
+                known = {tr(l, "stage_ready") for l in STRINGS} | {tr(l, "stage_done") for l in STRINGS} | {tr(l, "stage_error") for l in STRINGS} | {""}
+                if current in known:
+                    self.stage_var.set(self.t("stage_ready"))
+
+            # Recalcula versão + aviso + badge no idioma atual
+            self.refresh_status()
+        finally:
+            self._applying_lang = False
+
+    def _refresh_lang_buttons(self) -> None:
+        """Estiliza os botões do segmented control conforme seleção."""
+        selected = self.current_lang()
+        if not hasattr(self, "lang_pt_btn"):
+            return
+        try:
+            self.lang_pt_btn.configure(
+                text=self.t("lang_pt_br"),
+                bg=(C_ACCENT if selected == "pt_BR" else C_CARD),
+                fg=("#ffffff" if selected == "pt_BR" else C_MUTED),
+                activebackground=(ACCENT_HOVER if selected == "pt_BR" else C_BORDER),
+                activeforeground="#ffffff",
+            )
+            self.lang_en_btn.configure(
+                text=self.t("lang_en_us"),
+                bg=(C_ACCENT if selected == "en_US" else C_CARD),
+                fg=("#ffffff" if selected == "en_US" else C_MUTED),
+                activebackground=(ACCENT_HOVER if selected == "en_US" else C_BORDER),
+                activeforeground="#ffffff",
+            )
+        except Exception:
+            pass
 
     # ------------------------------------------------------------------
     # Estilos (tema escuro, ttk, stdlib)
@@ -399,19 +810,15 @@ class VivoOfficeKitApp(tk.Tk):
         outer.pack(fill="both", expand=True)
 
         self._build_header(outer)
+        self._build_language_card(outer)   # card "Idioma / Language"
         self._build_install_card(outer)
         self._build_options(outer)
         self._build_buttons(outer)
         self._build_progress(outer)
         self._build_log(outer)
 
-        footer = ttk.Label(
-            outer,
-            text="Projeto independente, sem vínculo com a vivo Mobile Communication Co., Ltd. "
-                 "• Licença MIT",
-            style="Footer.TLabel",
-        )
-        footer.pack(fill="x", pady=(8, 0))
+        self.footer_label = ttk.Label(outer, text="", style="Footer.TLabel")
+        self.footer_label.pack(fill="x", pady=(8, 0))
 
     def _build_header(self, parent: ttk.Frame) -> None:
         header = ttk.Frame(parent, style="TFrame")
@@ -420,17 +827,15 @@ class VivoOfficeKitApp(tk.Tk):
         left = ttk.Frame(header, style="TFrame")
         left.pack(side="left", fill="x", expand=True)
 
-        ttk.Label(left, text=WINDOW_TITLE, style="Title.TLabel").pack(anchor="w")
-        ttk.Label(
-            left,
-            text=f"Patcher v{PATCHER_VERSION} • vivo Office Kit v{TESTED_APP_VERSION}+ • PT-BR",
-            style="Subtitle.TLabel",
-        ).pack(anchor="w", pady=(2, 0))
+        self.title_label = ttk.Label(left, text="", style="Title.TLabel")
+        self.title_label.pack(anchor="w")
+        self.subtitle_label = ttk.Label(left, text="", style="Subtitle.TLabel")
+        self.subtitle_label.pack(anchor="w", pady=(2, 0))
 
         # Badge de status colorido
         self.badge = tk.Label(
             header,
-            text="Verificando...",
+            text=self.t("badge_checking"),
             bg=C_ACCENT,
             fg="#ffffff",
             font=(FONT_FAMILY, 9, "bold"),
@@ -438,6 +843,52 @@ class VivoOfficeKitApp(tk.Tk):
             pady=4,
         )
         self.badge.pack(side="right", anchor="n")
+
+    def _build_language_card(self, parent: ttk.Frame) -> None:
+        """Card elegante 'Idioma / Language' logo abaixo do header."""
+        card = tk.Frame(
+            parent, bg=C_CARD, highlightbackground=C_BORDER,
+            highlightthickness=1, bd=0,
+        )
+        card.pack(fill="x", pady=(0, 10))
+
+        inner = tk.Frame(card, bg=C_CARD)
+        inner.pack(fill="x", padx=14, pady=10)
+
+        self.lang_card_title = tk.Label(
+            inner, text=LANG_CARD_TITLE, bg=C_CARD, fg=C_TEXT,
+            font=(FONT_FAMILY, 11, "bold"),
+        )
+        self.lang_card_title.pack(anchor="w")
+
+        # Segmented control (pills) com fundo-borda
+        seg = tk.Frame(inner, bg=C_BORDER, padx=2, pady=2)
+        seg.pack(anchor="w", pady=(8, 0))
+
+        pill_font = (FONT_FAMILY, 9, "bold")
+        self.lang_pt_btn = tk.Button(
+            seg,
+            text=LANG_NAME_PT_BR,
+            command=lambda: self.set_language("pt_BR"),
+            relief="flat", bd=0, padx=16, pady=6,
+            font=pill_font, cursor="hand2",
+            bg=C_CARD, fg=C_MUTED,
+            activebackground=C_BORDER, activeforeground="#ffffff",
+            highlightthickness=0,
+        )
+        self.lang_pt_btn.pack(side="left")
+
+        self.lang_en_btn = tk.Button(
+            seg,
+            text=LANG_NAME_EN_US,
+            command=lambda: self.set_language("en_US"),
+            relief="flat", bd=0, padx=16, pady=6,
+            font=pill_font, cursor="hand2",
+            bg=C_CARD, fg=C_MUTED,
+            activebackground=C_BORDER, activeforeground="#ffffff",
+            highlightthickness=0,
+        )
+        self.lang_en_btn.pack(side="left")
 
     def _build_install_card(self, parent: ttk.Frame) -> None:
         card = tk.Frame(
@@ -449,7 +900,8 @@ class VivoOfficeKitApp(tk.Tk):
         inner = tk.Frame(card, bg=C_CARD)
         inner.pack(fill="x", padx=14, pady=12)
 
-        ttk.Label(inner, text="Instalação", style="CardTitle.TLabel").pack(anchor="w")
+        self.install_title = ttk.Label(inner, text="", style="CardTitle.TLabel")
+        self.install_title.pack(anchor="w")
 
         # Caminho detectado automaticamente / selecionado manualmente
         path_row = tk.Frame(inner, bg=C_CARD)
@@ -463,13 +915,13 @@ class VivoOfficeKitApp(tk.Tk):
         path_entry.bind("<FocusOut>", lambda _e: self.refresh_status())
 
         self.browse_btn = ttk.Button(
-            path_row, text="Procurar...", style="Ghost.TButton",
+            path_row, text="", style="Ghost.TButton",
             command=self.on_browse,
         )
         self.browse_btn.pack(side="right")
 
         # Versão detectada + aviso amigável
-        self.version_var = tk.StringVar(master=self, value="Versão detectada: —")
+        self.version_var = tk.StringVar(master=self, value="")
         ttk.Label(inner, textvariable=self.version_var, style="CardMuted.TLabel").pack(
             anchor="w", pady=(6, 0)
         )
@@ -484,7 +936,7 @@ class VivoOfficeKitApp(tk.Tk):
     def _build_options(self, parent: ttk.Frame) -> None:
         self.relaunch_check = ttk.Checkbutton(
             parent,
-            text="Abrir o vivo Office Kit automaticamente após concluir",
+            text="",
             variable=self.relaunch_after,
             style="TCheckbutton",
         )
@@ -497,20 +949,20 @@ class VivoOfficeKitApp(tk.Tk):
         buttons.columnconfigure(1, weight=1)
 
         self.apply_btn = ttk.Button(
-            buttons, text="Aplicar Tradução PT-BR", style="Accent.TButton",
+            buttons, text="", style="Accent.TButton",
             command=lambda: self.start_action("apply"),
         )
         self.apply_btn.grid(row=0, column=0, sticky="ew", padx=(0, 8))
 
         self.restore_btn = ttk.Button(
-            buttons, text="Restaurar Original", style="Restore.TButton",
+            buttons, text="", style="Restore.TButton",
             command=lambda: self.start_action("restore"), state="disabled",
         )
         self.restore_btn.grid(row=0, column=1, sticky="ew", padx=(8, 0))
 
         # Botão discreto para abrir a pasta de backups (quando existir)
         self.backup_btn = ttk.Button(
-            buttons, text="Abrir pasta de backups", style="Ghost.TButton",
+            buttons, text="", style="Ghost.TButton",
             command=self.on_open_backups,
         )
         self.backup_btn.grid(row=1, column=0, columnspan=2, sticky="w", pady=(8, 0))
@@ -523,7 +975,7 @@ class VivoOfficeKitApp(tk.Tk):
         )
         self.progress.pack(fill="x", pady=(2, 4))
 
-        self.stage_var = tk.StringVar(master=self, value="Pronto.")
+        self.stage_var = tk.StringVar(master=self, value="")
         ttk.Label(parent, textvariable=self.stage_var, style="Stage.TLabel").pack(
             anchor="w", pady=(0, 8)
         )
@@ -558,11 +1010,6 @@ class VivoOfficeKitApp(tk.Tk):
         )
         scrollbar.pack(side="right", fill="y")
         self.log_text.configure(yscrollcommand=scrollbar.set)
-
-        self._append_log(
-            f"vivo Office Kit — Tradução PT-BR (patcher v{PATCHER_VERSION})\n"
-            f"Pronto. Clique em 'Aplicar Tradução PT-BR' para começar.\n"
-        )
 
     # ------------------------------------------------------------------
     # Posicionamento
@@ -615,35 +1062,53 @@ class VivoOfficeKitApp(tk.Tk):
         backup_exists = bool(status.get("backup_exists"))
 
         # Versão detectada do vivo Office Kit + aviso se diferente da testada
-        app_version = str(status.get("app_version") or "").strip()
-        if not app_version or app_version in ("Desconhecida", "desconhecida", "?"):
-            app_version = self.detected_version or app_version or "Desconhecida"
-        if not app_version:
-            app_version = "Desconhecida"
+        app_version_raw = str(status.get("app_version") or "").strip()
+        app_version_known = app_version_raw.lower() not in UNKNOWN_VERSION_TOKENS
+        if not app_version_known:
+            app_version = self.detected_version or app_version_raw
+        else:
+            app_version = app_version_raw
+        app_version = (app_version or "").strip()
+        app_version_known = app_version.lower() not in UNKNOWN_VERSION_TOKENS
+        if not app_version or not app_version_known:
+            app_version_display = self.t("version_unknown")
+            app_version_known = False
+        else:
+            app_version_display = app_version
 
         self.version_var.set(
-            f"Versão detectada: {app_version}  •  testado em v{TESTED_APP_VERSION}"
+            self.t(
+                "version_label",
+                version=app_version_display,
+                tested=TESTED_APP_VERSION,
+            )
         )
 
-        known_version = app_version not in ("Desconhecida", "desconhecida", "", "?")
-        if known_version and app_version != TESTED_APP_VERSION:
+        if app_version_known and app_version != TESTED_APP_VERSION:
             self.version_warning_var.set(
-                f"⚠ Aviso: versão detectada (v{app_version}) é diferente da versão "
-                f"testada (v{TESTED_APP_VERSION}). A tradução foi validada para "
-                f"v{TESTED_APP_VERSION}; provavelmente funciona, mas não é garantida. "
-                "Faça backup antes."
+                self.t(
+                    "version_warning",
+                    version=app_version,
+                    tested=TESTED_APP_VERSION,
+                )
             )
         else:
             self.version_warning_var.set("")
 
-        # Badge de status
+        # Badge de status (usa status.get("patched_lang"))
         if not installed:
-            badge_text, badge_color = "Instalação não encontrada", C_ERROR
+            badge_text, badge_color = self.t("badge_not_installed"), C_ERROR
         elif is_patched:
-            badge_text, badge_color = "Traduzido em PT-BR", C_SUCCESS
+            patched_lang = str(status.get("patched_lang") or "").strip()
+            short = lang_short(patched_lang)
+            badge_text = self.t("badge_translated", lang=short) if short else self.t("badge_translated", lang="?")
+            badge_color = C_SUCCESS
         else:
-            badge_text, badge_color = "Pronto para traduzir", C_ACCENT
-        self.badge.configure(text=badge_text, bg=badge_color)
+            badge_text, badge_color = self.t("badge_ready"), C_ACCENT
+        try:
+            self.badge.configure(text=badge_text, bg=badge_color)
+        except Exception:
+            pass
 
         # Estados dos botões
         if not self._running:
@@ -675,7 +1140,7 @@ class VivoOfficeKitApp(tk.Tk):
         try:
             chosen = filedialog.askdirectory(
                 parent=self,
-                title="Selecionar pasta de instalação do vivo Office Kit",
+                title=self.t("dlg_browse_title"),
                 initialdir=initial,
             )
         except Exception:
@@ -695,7 +1160,8 @@ class VivoOfficeKitApp(tk.Tk):
                 subprocess.Popen(["xdg-open", path])
         except Exception as e:
             messagebox.showerror(
-                "Erro", f"Não foi possível abrir a pasta de backups:\n{e}",
+                self.t("dlg_error_title"),
+                self.t("dlg_backup_error_msg", error=e),
                 parent=self,
             )
 
@@ -706,8 +1172,8 @@ class VivoOfficeKitApp(tk.Tk):
         raw = self.install_dir.get().strip()
         if not raw:
             messagebox.showwarning(
-                "Pasta não selecionada",
-                "Selecione a pasta de instalação do vivo Office Kit.",
+                self.t("dlg_no_folder_title"),
+                self.t("dlg_no_folder_msg"),
                 parent=self,
             )
             return
@@ -725,28 +1191,42 @@ class VivoOfficeKitApp(tk.Tk):
             return
 
         relaunch = bool(self.relaunch_after.get())
+        # Requisito: passar lang=self.selected_lang.get() para run_patch(...)
+        lang = self.selected_lang.get()
+        if lang not in SUPPORTED_LANGS:
+            lang = DEFAULT_LANG
 
         self._running = True
         self._last_action = action
         self._set_buttons_running(True)
         self._clear_log()
-        self._set_progress(0, "Iniciando...")
+        self._set_progress(0, self.t("stage_starting"))
 
-        titulo = "Aplicando tradução PT-BR" if action == "apply" else "Restaurando original"
-        self._append_log(f"\n=== {titulo} ===\n")
-        self._append_log(f"Pasta de instalação: {install_dir}\n")
-        self._append_log(f"Reabrir automaticamente após concluir: {'sim' if relaunch else 'não'}\n\n")
+        if action == "apply":
+            short = lang_short(lang)
+            self._append_log("\n" + self.t("log_applying", lang=short) + "\n")
+        else:
+            self._append_log("\n" + self.t("log_restoring") + "\n")
+        self._append_log(self.t("log_install_dir", path=install_dir) + "\n")
+        self._append_log(
+            self.t(
+                "log_relaunch",
+                value=self.t("log_yes") if relaunch else self.t("log_no"),
+            )
+            + "\n\n"
+        )
 
         worker = threading.Thread(
             target=self._worker,
-            args=(action, install_dir, relaunch),
+            args=(action, install_dir, relaunch, lang),
             daemon=True,
             name=f"vivo-worker-{action}",
         )
         worker.start()
 
     def _handle_elevation(self) -> None:
-        ok = request_uac_elevation()
+        args = ["--lang", self.current_lang()]
+        ok = request_uac_elevation(args)
         if ok:
             # Fechar instância não-elevada; a nova instância roda como admin.
             try:
@@ -756,13 +1236,8 @@ class VivoOfficeKitApp(tk.Tk):
             sys.exit(0)
         else:
             messagebox.showerror(
-                "Permissão de Administrador",
-                "Esta operação precisa de privilégios de Administrador para "
-                "gravar na pasta de instalação do vivo Office Kit.\n\n"
-                "Uma solicitação de elevação (UAC) foi enviada ao Windows; "
-                "clique em 'Sim' na janela do Windows.\n\n"
-                "Se a janela não apareceu ou você cancelou, clique novamente "
-                "e aceite a elevação — ou execute o app como Administrador.",
+                self.t("dlg_admin_title"),
+                self.t("dlg_admin_msg"),
                 parent=self,
             )
 
@@ -770,7 +1245,7 @@ class VivoOfficeKitApp(tk.Tk):
     # Worker thread (stdout capturado em tempo real)
     # ------------------------------------------------------------------
 
-    def _worker(self, action: str, install_dir: Path, relaunch: bool) -> None:
+    def _worker(self, action: str, install_dir: Path, relaunch: bool, lang: str) -> None:
         orig_stdout = sys.stdout
         orig_stderr = sys.stderr
         writer = QueueWriter(self._event_queue, passthrough=None)
@@ -778,11 +1253,13 @@ class VivoOfficeKitApp(tk.Tk):
         sys.stderr = writer  # type: ignore[assignment]
         try:
             if action == "apply":
+                # lang=self.selected_lang.get() -> idioma do patch E da UI
                 run_patch(
                     install_dir,
                     dry_run=False,
                     relaunch=relaunch,
                     progress_cb=self._progress_from_worker,
+                    lang=self.selected_lang.get() or lang,
                 )
             else:
                 run_restore(
@@ -794,7 +1271,9 @@ class VivoOfficeKitApp(tk.Tk):
         except Exception as e:  # noqa: BLE001 - mostrar erro claro na UI
             message = f"{type(e).__name__}: {e}" if str(e) else repr(e)
             try:
-                self._event_queue.put(("log", f"\n[ERRO] {message}\n"))
+                self._event_queue.put(
+                    ("log", f"\n{self.t('log_error_prefix')} {message}\n")
+                )
             except Exception:
                 pass
             self._event_queue.put(("done", False, message, action))
@@ -840,27 +1319,27 @@ class VivoOfficeKitApp(tk.Tk):
         self.refresh_status()
 
         if success:
-            self._set_progress(100, "Concluído!")
+            self._set_progress(100, self.t("stage_done"))
             if action == "apply":
                 messagebox.showinfo(
-                    "Tradução aplicada",
-                    "Tradução PT-BR aplicada com sucesso!\n\n"
-                    "O vivo Office Kit será reaberto conforme a opção escolhida.\n"
-                    "Um backup dos arquivos originais foi salvo.",
+                    self.t("dlg_apply_ok_title"),
+                    self.t("dlg_apply_ok_msg"),
                     parent=self,
                 )
             else:
                 messagebox.showinfo(
-                    "Original restaurado",
-                    "Arquivos originais restaurados com sucesso!",
+                    self.t("dlg_restore_ok_title"),
+                    self.t("dlg_restore_ok_msg"),
                     parent=self,
                 )
         else:
-            self._set_progress(0, "Ocorreu um erro.")
+            self._set_progress(0, self.t("stage_error"))
             messagebox.showerror(
-                "Erro",
-                f"Ocorreu um erro:\n\n{error or 'Erro desconhecido.'}\n\n"
-                "Consulte a caixa de log para detalhes.",
+                self.t("dlg_error_title"),
+                self.t(
+                    "dlg_generic_error_msg",
+                    error=error or self.t("dlg_unknown_error"),
+                ),
                 parent=self,
             )
 
@@ -921,9 +1400,26 @@ class VivoOfficeKitApp(tk.Tk):
 # ---------------------------------------------------------------------------
 
 
+def _parse_lang_arg(argv: list[str]) -> str | None:
+    """Suporta `--lang pt_BR` / `--lang en_US` / `--lang=...` (ex.: após UAC)."""
+    for i, arg in enumerate(argv):
+        if arg == "--lang" and i + 1 < len(argv):
+            value = argv[i + 1]
+            if value in SUPPORTED_LANGS:
+                return value
+        elif arg.startswith("--lang="):
+            value = arg.split("=", 1)[1]
+            if value in SUPPORTED_LANGS:
+                return value
+    return None
+
+
 def main() -> None:
     enable_dpi_awareness()
     app = VivoOfficeKitApp()
+    forced = _parse_lang_arg(list(sys.argv[1:]))
+    if forced:
+        app.set_language(forced)
     app.mainloop()
 
 
