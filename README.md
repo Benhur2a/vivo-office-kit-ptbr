@@ -6,9 +6,36 @@
 
 Tradução cirúrgica, com backup automático e sem quebrar o pareamento nem o `IS_EXPORT=false`.
 
-[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=for-the-badge&label=DOWNLOAD&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" height="56">](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
+[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=for-the-badge&label=DOWNLOAD&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" height="80">](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
 
 </div>
+
+---
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/app-en.png" alt="vivo Office Kit em inglês" width="100%"><br>
+      <sub><b>vivo Office Kit — English (US)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/app-pt.png" alt="vivo Office Kit em português" width="100%"><br>
+      <sub><b>vivo Office Kit — Português (Brasil)</b></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/translator-en.png" alt="Tradutor em inglês" width="72%"><br>
+      <sub><b>Translator — English (US)</b></sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="docs/screenshots/translator-pt.png" alt="Tradutor em português" width="72%"><br>
+      <sub><b>Tradutor — Português (Brasil)</b></sub>
+    </td>
+  </tr>
+</table>
 
 ---
 
