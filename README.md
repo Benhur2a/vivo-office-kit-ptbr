@@ -6,7 +6,7 @@
 
 Tradução cirúrgica, com backup automático e sem quebrar o pareamento nem o `IS_EXPORT=false`.
 
-[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=for-the-badge&label=DOWNLOAD&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" height="80">](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
+[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=for-the-badge&label=DOWNLOAD&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" height="120">](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
 
 </div>
 
