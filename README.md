@@ -6,13 +6,7 @@
 
 Tradução cirúrgica, com backup automático e sem quebrar o pareamento nem o `IS_EXPORT=false`.
 
-[![Release](https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=flat-square&label=release&color=2ea44f)](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
-[![Downloads](https://img.shields.io/github/downloads/Benhur2a/vivo-office-kit-ptbr/total?style=flat-square&color=blue)](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases)
-[![Platform](https://img.shields.io/badge/platform-Windows%2010%20%7C%2011-0078D6?style=flat-square)](#)
-[![Languages](https://img.shields.io/badge/languages-PT--BR%20%7C%20EN--US-2ea44f?style=flat-square)](#)
-[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
-
-[⬇️ **Download da Release**](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest) &nbsp;·&nbsp; [🇧🇷 Português](#-português-brasil) &nbsp;·&nbsp; [🇺🇸 English](#-english-us) &nbsp;·&nbsp; [🛠️ Problemas](#-solução-de-problemas)
+[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=for-the-badge&label=BAIXAR%20AGORA&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" height="56">](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
 
 </div>
 
