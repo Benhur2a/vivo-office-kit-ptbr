@@ -277,4 +277,6 @@ Independent open-source project, not affiliated with, sponsored by, or endorsed 
 
 Feito com ❤️ pela comunidade · Made with ❤️ by the community
 
+<img src="docs/lula.gif" alt="Lula fazendo um coração" width="320">
+
 </div>
