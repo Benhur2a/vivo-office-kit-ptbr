@@ -1,0 +1,70 @@
+# =====================================================================
+# vivo Office Kit - Traducao PT-BR
+# Build do executavel Windows (PyInstaller) + Release automatico
+# =====================================================================
+name: build-release
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows executable
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pyinstaller
+        run: python -m pip install --upgrade pyinstaller
+
+      - name: Build vivo-office-kit-ptbr.exe
+        shell: pwsh
+        run: |
+          python -m PyInstaller `
+            --noconfirm `
+            --clean `
+            --onefile `
+            --noconsole `
+            --uac-admin `
+            --name vivo-office-kit-ptbr `
+            --add-data "translations_extra_ptbr.json;." `
+            --add-data "ui_dom_dict_ptbr.json;." `
+            --add-data "ptbr_dom_translator_template.js;." `
+            gui_patcher.py
+
+      - name: Generate SHA256SUMS.txt
+        shell: pwsh
+        run: |
+          $hash = (Get-FileHash -Algorithm SHA256 "dist\vivo-office-kit-ptbr.exe").Hash.ToLower()
+          "$hash  vivo-office-kit-ptbr.exe" | Set-Content -Encoding ascii "dist\SHA256SUMS.txt"
+          Get-Content "dist\SHA256SUMS.txt"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: vivo-office-kit-ptbr-windows
+          path: |
+            dist/vivo-office-kit-ptbr.exe
+            dist/SHA256SUMS.txt
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/vivo-office-kit-ptbr.exe
+            dist/SHA256SUMS.txt
+          fail_on_unmatched_files: true
