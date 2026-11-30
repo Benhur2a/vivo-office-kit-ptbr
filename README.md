@@ -6,7 +6,18 @@
 
 Tradução cirúrgica, com backup automático e sem quebrar o pareamento nem o `IS_EXPORT=false`.
 
-[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-translator?style=for-the-badge&label=DOWNLOAD&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" width="400">](https://github.com/Benhur2a/vivo-office-kit-translator/releases/latest)
+<table>
+  <tr>
+    <td align="center" valign="middle">
+      <a href="https://github.com/Benhur2a/vivo-office-kit-translator/releases/latest">
+        <img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-translator?style=for-the-badge&label=DOWNLOAD&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" width="400">
+      </a>
+    </td>
+    <td align="center" valign="middle">
+      <img src="docs/lula.gif" alt="Lula fazendo um coração" width="150">
+    </td>
+  </tr>
+</table>
 
 <br>
 
@@ -276,7 +287,5 @@ Independent open-source project, not affiliated with, sponsored by, or endorsed 
 **[⬇️ Download the latest Release](https://github.com/Benhur2a/vivo-office-kit-translator/releases/latest)**
 
 Feito com ❤️ pela comunidade · Made with ❤️ by the community
-
-<img src="docs/lula.gif" alt="Lula fazendo um coração" width="320">
 
 </div>
