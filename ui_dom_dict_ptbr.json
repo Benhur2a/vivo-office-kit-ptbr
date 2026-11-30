@@ -473,7 +473,7 @@
   "左上": "Superior esquerdo",
   "左下": "Inferior esquerdo",
   "巧影": "Qiaoying",
-  "已使用": "Usado",
+  "已使用": "Usado ",
   "已停止": "Parado",
   "已关闭": "Desativado",
   "已删除内容仅保留 30 天，逾期将永久删除。": "O conteúdo excluído é mantido por apenas 30 dias; após esse prazo, será excluído permanentemente.",
@@ -3216,5 +3216,12 @@
   "黑山": "Montenegro",
   "未设置昵称": "Apelido não definido",
   "2. 打开手机/平板电脑各应用的同步开关，并升级到最新版本": "2. Ative a sincronização dos apps no celular/tablet e atualize para a versão mais recente",
-  "3. 打开手机/平板电脑各应用的同步开关，并升级到最新版本": "3. Ative a sincronização dos apps no celular/tablet e atualize para a versão mais recente"
+  "3. 打开手机/平板电脑各应用的同步开关，并升级到最新版本": "3. Ative a sincronização dos apps no celular/tablet e atualize para a versão mais recente",
+  "手机或平板远程控制电脑": "Controle o computador pelo celular ou tablet",
+  "手机或平板": "Celular ou tablet ",
+  "远程控制电脑": "Controle remoto do computador",
+  "显示登录相同 vivo 账号的手机或平板，若设备与电脑接入同一 WLAN 网络且解锁亮屏，即可自动连接。": "O telefone ou tablet conectado à mesma Conta vivo será exibido aqui. O dispositivo e o PC podem se conectar automaticamente se estiverem na mesma rede Wi-Fi e ambas as telas estiverem ligadas e desbloqueadas.",
+  "显示登录相同 vivo 账号的手机或平板，若设备与电脑接入同一 WLAN 网络且解锁亮屏，即可自动连接": "O telefone ou tablet conectado à mesma Conta vivo será exibido aqui. O dispositivo e o PC podem se conectar automaticamente se estiverem na mesma rede Wi-Fi e ambas as telas estiverem ligadas e desbloqueadas.",
+  "显示登录相同 vivo 账号的手机，若设备与电脑接入同一 WLAN 网络且解锁亮屏，即可自动连接。": "O telefone conectado à mesma Conta vivo será exibido aqui. O dispositivo e o PC podem se conectar automaticamente se estiverem na mesma rede Wi-Fi e ambas as telas estiverem ligadas e desbloqueadas.",
+  "显示登录相同 vivo 账号的手机，若设备与电脑接入同一 WLAN 网络且解锁亮屏，即可自动连接": "O telefone conectado à mesma Conta vivo será exibido aqui. O dispositivo e o PC podem se conectar automaticamente se estiverem na mesma rede Wi-Fi e ambas as telas estiverem ligadas e desbloqueadas."
 }

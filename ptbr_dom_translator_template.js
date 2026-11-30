@@ -60,6 +60,10 @@
     [/^第\s*(\d+)\s*个$/, "$1º"],
 
     // Relative times & durations
+    [/^刚刚同步$/, "Sincronizado agora"],
+    [/^(\d+)\s*分钟前同步$/, "Sincronizado há $1 min"],
+    [/^(\d+)\s*小时前同步$/, "Sincronizado há $1 h"],
+    [/^(\d+)\s*天前同步$/, "Sincronizado há $1 dia(s)"],
     [/^(\d+)\s*小时后过期$/, "Expira em $1h"],
     [/^(\d+)\s*分钟前$/, "Há $1 min"],
     [/^(\d+)\s*秒前$/, "Há $1 s"],

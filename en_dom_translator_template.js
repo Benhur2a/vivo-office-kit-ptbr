@@ -1,6 +1,6 @@
 ;(function () {
-  if (typeof window === "undefined" || window.__VIVO_PTBR_DOM_INIT__) return;
-  window.__VIVO_PTBR_DOM_INIT__ = true;
+  if (typeof window === "undefined" || window.__VIVO_EN_DOM_INIT__) return;
+  window.__VIVO_EN_DOM_INIT__ = true;
 
   var EXACT = __EXACT_DICT_JSON__;
 
@@ -12,7 +12,7 @@
   };
   var MONTH_SHORT = ["", "Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
-  function isPtBrActive() {
+  function isEnUsActive() {
     try {
       if (window.__vivoCurrentLang) return window.__vivoCurrentLang === "en_US";
     } catch (e) {}
@@ -61,8 +61,30 @@
     [/^第\s*(\d+)\s*周$/, "Week $1"],
     [/^第\s*(\d+)\s*页$/, "Page $1"],
     [/^第\s*(\d+)\s*个$/, "$1"],
+    [/^(当天|今天|昨天|明天)\s*(\d{1,2}:\d{2}(?::\d{2})?)$/, function (_, d, t) {
+      var dm = { "当天": "Same day", "今天": "Today", "昨天": "Yesterday", "明天": "Tomorrow" };
+      return (dm[d] || d) + " " + t;
+    }],
+    [/^添加(.+?)类型$/, function (_, t) {
+      var tm = { "日程": "event", "待办": "task", "任务": "task", "笔记": "note", "便签": "note", "清单": "list", "Tarefas": "task", "Tasks": "task", "Notes": "note", "Eventos": "event", "Event": "event" };
+      return "Add " + (tm[t] || t) + " type";
+    }],
+    [/^共\s*(\d+)\s*个文件$/, "Total: $1 file(s)"],
+    [/^为确保您能收到通知，请检查并打开电脑系统设置中的[“"]?(.+?)[”"]?通知。?$/, function (_, n) {
+      return "To receive notifications, check and turn on notifications for \"" + n + "\" in your computer's system settings.";
+    }],
+    [/^搜索Kit Office、电脑和(.+?)设备的文件$/, function (_, dev) {
+      var dm = { "Conectado": "connected", "conectado": "connected", "Connected": "connected", "conectados": "connected" };
+      return "Search files on Kit Office, computer, and " + (dm[dev] || dev) + " devices";
+    }],
+    [/^开启电脑模式$/, "Turn on Desktop mode"],
+    [/^加入\s*用户体验改进计划$/, "Join User Experience Improvement Program"],
 
     // Relative times & durations
+    [/^刚刚同步$/, "Just synced"],
+    [/^(\d+)\s*分钟前同步$/, "Synced $1 min ago"],
+    [/^(\d+)\s*小时前同步$/, "Synced $1h ago"],
+    [/^(\d+)\s*天前同步$/, "Synced $1 day(s) ago"],
     [/^(\d+)\s*小时后过期$/, "Expires in $1h"],
     [/^(\d+)\s*分钟前$/, "$1 min ago"],
     [/^(\d+)\s*秒前$/, "$1 s ago"],
@@ -148,7 +170,7 @@
     [/^从电脑、云端及其他同步设备中(永久)?删除\s*(\d+)\s*个项目[？?]$/, function (_, perm, n) {
       return (perm ? "Permanently delete " : "Delete ") + n + " item(s) from the computer, cloud, and other synced devices?";
     }],
-    [/^从套件、云端及其他同步设备中永久删除\s*(\d+)\s*个项目[？?]$/, "Permanently delete $1 item(s) from the Kit Office, cloud, and other synced devices?"],
+    [/^从套件、云端及其他同步设备中永久删除\s*(\d+)\s*个项目[？?]$/, "Permanently delete $1 item(s) from vivo Office Kit, cloud, and other synced devices?"],
     [/^从电脑、云端及其他同步设备中(永久)?删除此(图片|视频)[？?]$/, function (_, perm, t) {
       return (perm ? "Permanently delete " : "Delete ") + (t === "视频" ? "this video" : "this image") + " from the computer, cloud, and other synced devices?";
     }],
@@ -174,7 +196,7 @@
     [/^最多查看到\s*(\d{4})\s*年的日程$/, "View events up to year $1"],
     [/^农历每年\((.+)\)$/, "Every year on the lunar calendar ($1)"],
     [/^伊斯兰历(\d+)年$/, "Islamic year $1"],
-    [/^(\d+)\.\s*打开(?:vivo办公套件|vivo Kit Office)的同步开关$/, "$1. Turn on sync for vivo Kit Office"],
+    [/^(\d+)\.\s*打开(?:vivo办公套件|vivo Kit Office|vivo Office Kit)的同步开关$/, "$1. Turn on sync for vivo Office Kit"],
     [/^(\d+)\.\s*打开手机\/平板电脑各应用的同步开关，并升级到最新版本$/, "$1. Turn on sync for each app on your phone/tablet and update to the latest version"],
     [/^支持选择(.+?)的应用、个人数据（如图片、联系人等）、系统设置等内容备份至电脑。?$/, function (_, dev) {
       var dm = { "手机": "your phone", "平板": "your tablet" };
@@ -188,9 +210,9 @@
 
   // Safe phrase-level replacements for mixed strings that didn't hit EXACT or PATTERNS
   var PHRASES = [
-    ["vivo办公套件", "vivo Kit Office"],
-    ["办公套件", "Kit Office"],
-    ["量子套件", "vivo Kit Office"],
+    ["vivo办公套件", "vivo Office Kit"],
+    ["办公套件", "Office Kit"],
+    ["量子套件", "vivo Office Kit"],
     ["原子笔记", "Origin Notes"],
     ["原子便签", "Origin Notes"],
     ["蓝心小V", "BlueLM XiaoV"],
@@ -242,7 +264,37 @@
     ["相册", "Album"],
     ["待办", "Tasks"],
     ["笔记", "Notes"],
-    ["文档", "Documents"]
+    ["文档", "Documents"],
+    ["类型", " type"],
+    ["添加", "Add "],
+    ["北京", "Beijing"],
+    ["上海", "Shanghai"],
+    ["广州", "Guangzhou"],
+    ["深圳", "Shenzhen"],
+    ["香港", "Hong Kong"],
+    ["澳门", "Macau"],
+    ["台北", "Taipei"],
+    ["东京", "Tokyo"],
+    ["首尔", "Seoul"],
+    ["新加坡", "Singapore"],
+    ["曼谷", "Bangkok"],
+    ["雅加达", "Jakarta"],
+    ["新德里", "New Delhi"],
+    ["孟买", "Mumbai"],
+    ["迪拜", "Dubai"],
+    ["伦敦", "London"],
+    ["巴黎", "Paris"],
+    ["柏林", "Berlin"],
+    ["莫斯科", "Moscow"],
+    ["纽约", "New York"],
+    ["洛杉矶", "Los Angeles"],
+    ["芝加哥", "Chicago"],
+    ["多伦多", "Toronto"],
+    ["悉尼", "Sydney"],
+    ["墨尔本", "Melbourne"],
+    ["圣保罗", "São Paulo"],
+    ["里约热内卢", "Rio de Janeiro"],
+    ["布宜诺斯艾利斯", "Buenos Aires"]
   ];
 
   function translateStr(raw) {
@@ -348,7 +400,7 @@
   }
 
   function walkSubtree(root) {
-    if (!root || !isPtBrActive()) return;
+    if (!root || !isEnUsActive()) return;
     if (root.nodeType === 3) {
       processTextNode(root);
       return;
@@ -374,7 +426,7 @@
 
   function flush() {
     scheduled = false;
-    if (!isPtBrActive()) {
+    if (!isEnUsActive()) {
       pendingNodes.clear();
       return;
     }
@@ -411,7 +463,7 @@
     setTimeout(function () { walkSubtree(document.documentElement); }, 1500);
 
     var obs = new MutationObserver(function (mutations) {
-      if (!isPtBrActive()) return;
+      if (!isEnUsActive()) return;
       for (var i = 0; i < mutations.length; i++) {
         var m = mutations[i];
         if (m.type === "characterData") {

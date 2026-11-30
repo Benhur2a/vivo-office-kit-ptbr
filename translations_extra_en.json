@@ -1,6 +1,7 @@
 {
   "./connection.json": {
-    "bi-ji-lian-xu-hu-tong1": "Notes continuity"
+    "bi-ji-lian-xu-hu-tong1": "Notes continuity",
+    "connectCenter": "Connection Center"
   },
   "./fileManager.json": {
     "FailSendPhoneNoSpaceFilePlural": "Not enough storage on {0}. Failed to send {1} files to \"{2}\".",
@@ -136,7 +137,14 @@
     "searchTablTitle14": "Notes containing",
     "searchTablTitle15": "",
     "cross-device-connect": "Cross-device connection",
-    "mirror-fm-coor": "Mirror your screen, manage and transfer files across devices, and collaborate more smoothly"
+    "mirror-fm-coor": "Mirror your screen, manage and transfer files across devices, and collaborate more smoothly",
+    "cancelBtn1": "Cancel",
+    "enterPassword": "Enter password",
+    "forgotPassword": "Forgot password",
+    "networkErrorRetry": "Network error. Please try again later",
+    "noteAbroadTitle": "Notes",
+    "verifyAction": "Verify",
+    "wrongPasswordError": "Incorrect password"
   },
   "./note.json": {
     "todoChangeColorTitle": "Change color",
@@ -220,7 +228,43 @@
     "tabNameSummary": "Summary",
     "permanentDeleting": "Deleting permanently...",
     "recovering": "Restoring...",
-    "deleting": "Deleting..."
+    "deleting": "Deleting...",
+    "speakerSwitched": "Speaker changed to \"{0}\"",
+    "clickAiSummary": "Click \"AI Summary\" to summarize the recording",
+    "classNotes": "Class notes",
+    "selectAiSummaryTemplate": "Select AI summary template",
+    "filterRoles": "Filter participants",
+    "convertingToText": "Transcribing {0}",
+    "voiceEnhancementDescription": "Highlights the human voice and reduces background noise during playback.",
+    "confirmDeleteMarker": "Delete this marker?",
+    "fileType": "Type: {0}",
+    "renameFailedSpacesOnly": "Rename failed: the file name cannot contain only spaces",
+    "filenameInvalidChars": "The file name cannot contain: line break, \\, /, :, *, ?, <, >, |",
+    "reName": "Rename",
+    "smartNaming": "Smart naming",
+    "aiSummaryFailedInsufficientContent": "Not enough content in the recording to generate an AI summary",
+    "abandonAiSummaryPrompt": "AI summary in progress. Discard the generated content?",
+    "saveHideAiSummary": "Hide AI summary content after saving",
+    "saveChangesPrompt": "Save changes?",
+    "globalReplace": "Replace all",
+    "systemDefault": "System default ({0})",
+    "markerNumber": "Marker {0}",
+    "clickConvertToText": "Click \"Transcribe\" to start transcription",
+    "findInCurrentRecording": "Find in current transcript",
+    "interviewSummary": "Interview summary",
+    "lectureRecord": "Lecture notes",
+    "filenameTooLong": "File name is too long",
+    "callSummary": "Call summary",
+    "specifySpeak": "Generate an AI summary based on the selected speakers.",
+    "noTextContent": "No text content",
+    "max4HoursSupported": "Supports recordings up to 4 hours.",
+    "exportAudio": "Export audio",
+    "importAudio": "Import audio",
+    "generationErrorCannotOutput": "Sorry, a generation error occurred and the result could not be displayed.",
+    "stopAssociation": "Stop association",
+    "meetingSummary": "Meeting summary",
+    "generalTemplate": "General template",
+    "startRecording": "Start recording"
   },
   "phoneCall_zh-CN.ini": "[text]\ntitle=vivo Phone Relay\ntitle_from= From phone\nsos_title = Emergency call\nsos_info = We recommend using your phone for emergency calls so your location can be shared\naudio_miss_mic=No microphone detected on PC. Connect a device\naudio_miss_loudspeaker =No speaker detected on PC. Connect a device\naudio_miss_all=No microphone or speaker detected on PC. Connect the appropriate devices\nremind_record=Calls answered on PC can't be recorded. We recommend using your phone\nremind_first=After answering, audio will play through your computer\nremind_auto_Record=Can't automatically enable recording on PC\nremind_auto_slnterpretat=Can't automatically enable simultaneous interpretation on PC\nremind_auto_slnterNote=Can't automatically enable smart summary on PC\nremind_already_ans = Answered on another device\nremind_disable_micservice = Turn on \"Microphone Access Service\" on your phone\nremind_disable_micpermission = Turn on \"Microphone\" permission on your phone\ncall_interrupt = Hanging up\ncall_end=Call ended\ncall_keep=On hold. Resume the call on your phone\ncall_video=Incoming video call invitation. Return to your phone to answer\ncall_new_call=New incoming call. Return to your phone to answer\ncall_unstable=Call unstable. Use your phone to continue\ncall_abnormal=Relay error. Call has been switched back to your phone\ncall_switch_device=Call switched to another device\ncall_active=Video call started; the call will switch back to your phone\nbutton_hangup=Hang up\nbutton_ans=Answer\nbutton_resuse_ans=Decline\nbutton_slient_on=Mute\nbutton_slient_off=Unmute\nbutton_min=Minimize\nbutton_close=Close\n\n[mno]\nm1=China Mobile\nm2=China Unicom\nm3=China Telecom\nm4=China Broadnet"
 }
