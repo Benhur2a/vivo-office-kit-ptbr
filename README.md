@@ -4,11 +4,9 @@
 
 **Português (Brasil) + English (US)** para o **vivo Office Kit** (`vivo办公套件`) — o aplicativo de desktop para celulares chineses **OriginOS CN**.
 
-**English (US) + Português (Brasil)** for **vivo Office Kit** (`vivo办公套件`) — the desktop app for Chinese **OriginOS CN** phones.
-
 Tradução cirúrgica, com backup automático e sem quebrar o pareamento nem o `IS_EXPORT=false`.
 
-[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=for-the-badge&label=BAIXAR%20AGORA&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" height="56">](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
+[<img src="https://img.shields.io/github/v/release/Benhur2a/vivo-office-kit-ptbr?style=for-the-badge&label=DOWNLOAD&color=2ea44f&logo=windows&logoColor=white" alt="Baixar a versão mais recente" height="56">](https://github.com/Benhur2a/vivo-office-kit-ptbr/releases/latest)
 
 </div>
 
