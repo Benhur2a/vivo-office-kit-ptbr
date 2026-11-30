@@ -25,7 +25,7 @@ import sys
 import time
 from pathlib import Path
 
-PATCHER_VERSION = "2.0.0"
+PATCHER_VERSION = "2.0.1"
 TESTED_APP_VERSION = "7.0.6"
 SUPPORTED_LANGS = ("pt_BR", "en_US")
 
