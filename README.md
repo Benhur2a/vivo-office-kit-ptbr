@@ -10,10 +10,6 @@ Tradução cirúrgica, com backup automático e sem quebrar o pareamento nem o `
 
 <br>
 
-### 🌍 QUER TRADUÇÃO PRA SUA LÍNGUA?
-
-**ME AVISA NO MEU EMAIL:** [**matheusbenhur212@gmail.com**](mailto:matheusbenhur212@gmail.com)
-
 ### 🌍 WANT A TRANSLATION IN YOUR LANGUAGE?
 
 **LET ME KNOW AT MY EMAIL:** [**matheusbenhur212@gmail.com**](mailto:matheusbenhur212@gmail.com)
